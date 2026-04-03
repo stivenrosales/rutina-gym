@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rutina Gym
 
-## Getting Started
+Aplicacion web personal para registrar y seguir mi rutina de gimnasio **Upper/Lower Fase 2** en SmartFit.
 
-First, run the development server:
+## Que hace
+
+- Seleccionar el dia de entrenamiento (Lunes, Martes, Jueves, Viernes)
+- Guiar paso a paso: **Calentamiento** → **Ejercicios** → **Estiramientos**
+- Mostrar fotos de referencia de cada ejercicio para identificar maquinas
+- Registrar peso y reps por serie con teclado numerico optimizado para mobile
+- Cronometro de descanso integrado por serie (configurable segun el ejercicio)
+- Barra de progreso visual de la sesion completa
+- Tips y guias de como hacer cada ejercicio nuevo
+- Descargar el registro del dia como archivo Markdown
+- Persistencia en localStorage (si recargas no perdes nada, se limpia al dia siguiente)
+
+## Stack
+
+- [Next.js 16](https://nextjs.org/) con App Router
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/) con tema [Nature de tweakcn](https://tweakcn.com)
+- Tipografia: Montserrat + Merriweather + Source Code Pro
+- Imagenes: [free-exercise-db](https://github.com/yuhonas/free-exercise-db)
+
+## Levantar en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [localhost:3000](http://localhost:3000) en el browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estructura del proyecto
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── globals.css          # Tema Nature + variables CSS
+│   ├── layout.tsx           # Layout con fuentes Google
+│   └── page.tsx             # App principal (toda la logica)
+├── components/
+│   ├── rest-timer.tsx       # Cronometro de descanso
+│   └── ui/                  # Componentes shadcn/ui
+└── lib/
+    └── routine-data.ts      # Rutina hardcodeada con imagenes
+```
 
-## Learn More
+## Rutina
 
-To learn more about Next.js, take a look at the following resources:
+**Upper/Lower 4 dias** — Fase 2 (8 semanas)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Dia | Sesion | Enfoque |
+|-----|--------|---------|
+| Lunes | Tren Superior A | Empuje + Correctivo postural |
+| Martes | Tren Inferior A | Cuadriceps + Core |
+| Jueves | Tren Superior B | Jalon/Espalda + Postura |
+| Viernes | Tren Inferior B | Posterior + Gluteos |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Licencia
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Uso personal. Hecho por Stiven, abril 2026.
